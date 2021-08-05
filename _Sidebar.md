@@ -1,3 +1,3 @@
-- [Get started](https://github.com/genshinsim/gsim/wiki/)
+- [Starter guide](https://github.com/genshinsim/gsim/wiki/Starter)
 - [Known issues](https://github.com/genshinsim/gsim/wiki/Issues)
 - [Configuration](https://github.com/genshinsim/gsim/wiki/Configuration)
