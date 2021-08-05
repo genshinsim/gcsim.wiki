@@ -1,0 +1,3 @@
+- [Get started](https://github.com/genshinsim/gsim/wiki/)
+- [Known issues](https://github.com/genshinsim/gsim/wiki/Issues)
+- [Configuration](https://github.com/genshinsim/gsim/wiki/Configuration)
