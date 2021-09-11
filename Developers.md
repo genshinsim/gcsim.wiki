@@ -1,3 +1,21 @@
+# Table of Content
+
+- [Sim structure](#sim-structure)
+- [Core](#core)
+  * [Shields and Constructs](#shields-and-constructs)
+- [Monster](#monster)
+  * [Hitbox](#hitbox)
+  * [Damage](#damage)
+  * [Auras](#auras)
+  * [Reactions](#reactions)
+- [Characters](#characters)
+- [Weapons](#weapons)
+- [Artifacts](#artifacts)
+- [Parse](#parse)
+- [Implementing New Character](#implementing-new-character)
+- [Implementing New Weapon](#implementing-new-weapon)
+- [Implementing New Artifacts](#implementing-new-artifacts)
+
 # Sim structure
 
 The sim is structured sort of a "hub and spoke" style. At the center is the hub, or the `core`. The `core` connects together various components of the sim including:
