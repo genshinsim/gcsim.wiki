@@ -55,13 +55,103 @@ The purpose for designing it this way is so that each individual component can b
 
 # Core
 
-The `core` package ??
+The `core` [package](https://github.com/genshinsim/gsim/tree/main/pkg/core) contains a `Core` structure which is the hub in the hub and spoke structure described above.
 
-# Parse
+```go
+type Core struct {
+	//control
+	F     int   // current frame
+	Flags Flags // global flags
+	Rand  *rand.Rand
+	Log   *zap.SugaredLogger
 
-`https://github.com/genshinsim/gsim/tree/main/pkg/parse`
+	//core data
+	Stam   float64
+	SwapCD int
 
-This package contains the necessary code to lex/parse the custom config file syntax into the config data structure that's used by the core. The core logic is based on Rob Pike's [talk](https://talks.golang.org/2011/lex.slide#1) as well as go's template parsing [implementation](https://cs.opensource.google/go/go/+/refs/tags/go1.17:src/text/template/parse/)
+	//core stuff
+	queue        []ActionItem
+	stamModifier []func(a ActionType) (float64, bool)
+	lastStamUse  int
+
+	//track characters
+	ActiveChar     int            // index of currently active char
+	ActiveDuration int            // duration in frames that the current char has been on field for
+	Chars          []Character    // array holding all the characters on the team
+	charPos        map[string]int // map of character string name to their index (for quick lookup by name)
+
+	//track targets
+	Targets     []Target
+	TotalDamage float64 // keeps tracks of total damage dealt for the purpose of final results
+
+	//last action taken by the sim
+	LastAction ActionItem
+
+	//tracks the current animation state
+	state       AnimationState
+	stateExpiry int
+
+	//handlers
+	Status     StatusHandler
+	Energy     EnergyHandler
+	Action     ActionHandler
+	Queue      QueueHandler
+	Combat     CombatHandler
+	Tasks      TaskHandler
+	Constructs ConstructHandler
+	Shields    ShieldHandler
+	Health     HealthHandler
+	Events     EventHandler
+}
+```
+
+In addition to linking together all the component (or the handlers in the struct), it also keeps track of global variables that are shared among the various components. The most commonly used being `F`, which is the current frame.
+
+The core also contains default implementation for the following components:
+
+- [status](https://github.com/genshinsim/gsim/blob/main/pkg/core/status.go)
+- [energy](https://github.com/genshinsim/gsim/blob/main/pkg/core/energy.go)
+- [action](https://github.com/genshinsim/gsim/blob/main/pkg/core/action.go)
+- [queue](https://github.com/genshinsim/gsim/blob/main/pkg/core/queue.go)
+- [combat](https://github.com/genshinsim/gsim/blob/main/pkg/core/combat.go)
+- [tasks](https://github.com/genshinsim/gsim/blob/main/pkg/core/tasks.go)
+- [constructs](https://github.com/genshinsim/gsim/blob/main/pkg/core/construct.go)
+- [shields](https://github.com/genshinsim/gsim/blob/main/pkg/core/shield.go)
+- [health](https://github.com/genshinsim/gsim/blob/main/pkg/core/health.go)
+- [events](https://github.com/genshinsim/gsim/blob/main/pkg/core/events.go)
+
+`Target` and `Character` are a little bit special and are handled in their own packages (which will be covered in a later section). Ideally these default implementation should probably be split off into their own packages instead of being all in the `core` package...
+
+## Shields and Constructs
+
+Special note re. `shields` and `constructs`. `ShieldHandler` and `ConstructHandler` are the components that handles the tracking etc... of shields and construct. There is an additional interface definition for the shield and constructs themselves as follows:
+
+```go
+type Shield interface {
+	Key() int
+	Type() ShieldType
+	OnDamage(dmg float64, ele EleType, bonus float64) (float64, bool) //return dmg taken and shield stays
+	OnExpire()
+	OnOverwrite()
+	Expiry() int
+	CurrentHP() float64
+	Element() EleType
+	Desc() string
+}
+
+type Construct interface {
+	OnDestruct()
+	Key() int
+	Type() GeoConstructType
+	Expiry() int
+	IsLimited() bool
+	Count() int
+}
+```
+
+This is so that each character can implement their own logic for shields and constructs as some of them may have special effects (i.e. Noelle's shield doing damage on expiry, or Geo MC's rock doing damage on expiry)
+
+
 
 # Monster
 
@@ -102,3 +192,12 @@ In the future, this implementation can be changed to include 2D geometry.
 # Artifacts
 
 
+# Parse
+
+The parse [package](https://github.com/genshinsim/gsim/tree/main/pkg/parse) contains the necessary code to lex/parse the custom config file syntax into the config data structure that's used by the core. The core logic is based on Rob Pike's [talk](https://talks.golang.org/2011/lex.slide#1) as well as go's template parsing [implementation](https://cs.opensource.google/go/go/+/refs/tags/go1.17:src/text/template/parse/)
+
+# Implementing New Character
+
+# Implementing New Weapon
+
+# Implementing New Artifacts
