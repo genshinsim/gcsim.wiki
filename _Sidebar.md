@@ -4,3 +4,4 @@
 - [Characters](https://github.com/genshinsim/gsim/wiki/Characters)
 - [Weapons](https://github.com/genshinsim/gsim/wiki/Weapons)
 - [Artifacts](https://github.com/genshinsim/gsim/wiki/Artifacts)
+- [Developers](https://github.com/genshinsim/gsim/wiki/Developers)
