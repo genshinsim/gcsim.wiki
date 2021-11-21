@@ -4,7 +4,7 @@ Please see Discord readme channel for latest update on which characters are not 
 
 ## Statuses
 
-Statuses are tags that can be conditioned upon on the action list. The are referenced by `status.<status name>` The following are valid statuses:
+Statuses are tags that can be conditioned upon on the action list. The are referenced by `.status.<status name>` The following are valid statuses:
 
 | character | status | description |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Statuses are tags that can be conditioned upon on the action list. The are refer
 
 ## Tags
 
-Tags are also additional status that can be condition upon in the action list. However these are character specific and are referenced by `tags.<char name>.<tag name>`
+Tags are also additional status that can be condition upon in the action list. However these are character specific and are referenced by `.tags.<char name>.<tag name>`
 
 
 | character | tag | description |
