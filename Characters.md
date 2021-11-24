@@ -67,3 +67,72 @@ Tags are also additional status that can be condition upon in the action list. H
 | Xiao | `eCharge` | number of charge on his skill |
 | Yanfei | `seal` | number of seals |
 | Zhongli | `shielded` | whether or not his shield (from hold E) is active; `1` if active |
+
+## Params
+
+Params are additional info that can be passed to individual attack/skill/burst etc..
+| character | ability | param | description |
+| --- | --- | --- | --- |
+| albedo | `burst` | `bloom` | number of bloom hits. default 2 |
+| aloy | `attack` | `travel` | projectile travel time. default 20 frames |
+| aloy | `skill` | `bomblets` | default 2 |
+| aloy | `skill` | `bomblet_coil_stacks` | default 2 |
+| aloy | `skill` | `delay` | default 0 |
+| amber | `attack` | `travel` | projectile travel time. default 20 frames  |
+| amber | `aim` | `travel` | projectile travel time. default 20 frames  |
+| amber | `aim` | `bunny` | shoot the bunny (for C2+ only). default 0 (false). no damage if 1 (true) |
+| amber | `skill` | `hold` | frames to hold bunny for (for throwing). default 0 |
+| beidou | `skill` | `counter` | number of counter hits. default 0. 2 for perfect counter. does not affect frames |
+| bennett | `skill` | `hold` | default 0 for skill tap. 1 for short hold, 2 for long hold |
+| diluc | `burst` | `dot` | number of dot ticks. default 2 |
+| diluc | `burst` | `explode` | if explode from burst hits. default 0 (no hit) |
+| diona | `attack` | `travel` | projectile travel time. default 20 frames  |
+| diona | `aim` | `travel` | projectile travel time. default 20 frames  |
+| diona | `skill` | `travel` | projectile travel time. default 20 frames  |
+| diona | `skill` | `hold` | default 0 for skill tap. 1 for hold |
+| eula | `skill` | `hold` | default 0 for skill tap. 1 for hold |
+| fischl | `attack` | `travel` | projectile travel time. default 20 frames  |
+| ganyu | `attack` | `travel` | projectile travel time. default 20 frames  |
+| ganyu | `aim` | `travel` | projectile travel time. default 20 frames  |
+| ganyu | `skill` | `bloom` | bloom delay from projectile landing default 20 frames |
+| ganyu | `burst` | `radius` | radius of the targets. default 1m |
+| hutao | `burst` | `targets` | number of targets to simulate burst hitting for healing purposes. actual number of target in sim ignored |
+| jean | `skill` | `hold` | hold duration for Jean skill. default 0. require > 60 to trigger C1 |
+| jean | `skill` | `enter` | number of times enemy enters field. default 0 |
+| jean | `skill` | `delay` | number of frames to wait before enemy enters. default 10 |
+| kazuha | `high_plunge` | `collide` | does collide dmg on plunge apply; default 0 (no) |
+| kazuha | `skill` | `hold` | default 0 for tap. 1 for hold |
+| keqing | `skill` | `c1` | number of hits for c1 (since explosion caused at both start and end). default 1 |
+| klee | `attack` | `travel` | projectile travel time. default 20 frames  |
+| klee | `skill` | `walk` | if set (any value), attack counter will reset to simulate walk cancel |
+| klee | `charge` | `travel` | projectile travel time. default 20 frames |
+| klee | `skill` | `bounce` | number of bounce hits that lands. default 1 |
+| klee | `skill` | `mine` | number of mines that hits. default 2 |
+| kokomi | `skill` | `travel` | projectile travel time. default 20 frames  |
+| lisa | `charge` | `hits` | number of targets hit by charge attack. default 1 |
+| lisa | `skill` | `hold` | default 0 for skill tap. 1 for hold |
+| ningguang | `attack` | `travel` | projectile travel time. default 20 frames  |
+| ningguang | `charge` | `travel` | projectile travel time. default 20 frames  |
+| ningguang | `burst` | `travel` | projectile travel time. default 20 frames  |
+| rosaria | `skill` | `nobehind` | default 0. 1 for striking behind for A2 purposes |
+| sara | `attack` | `travel` | projectile travel time. default 20 frames  |
+| sara | `aim` | `travel` | projectile travel time. default 20 frames  |
+| sara | `aim` | `weak_point` | whether or not to hit weak point. default false |
+| sara | `skill` | `wave_cluster_hits` | use numbers in each slot to control the # of hits. So for center hit, then 3 hits from each wave, set wave_cluster_hits=33331 |
+| sara | `skill` | `waveAttackProcs` | used to determine which waves proc the attack buff. same format as wave_cluster_hits |
+| tartaglia | `attack` | `travel` | projectile travel time. default 20 frames (range mode only) |
+| tartaglia | `aim` | `travel` | projectile travel time. default 20 frames (range mode only) |
+| tartaglia | `aim` | `hitWeakPoint` | hit weak point for aimed shot. default 0 (false) |
+| tartaglia | `charge` | `hitWeakPoint` | hit weak point for charge attack in melee mode. default 0 (false) |
+| venti | `attack` | `travel` | projectile travel time. default 20 frames  |
+| venti | `aim` | `travel` | projectile travel time. default 20 frames  |
+| venti | `skill` | `hold` | default 0 for skill tap. 1 for hold |
+| xiao | `high_plunge` | `plunge_hits` | determine how many plunge falling hits you do on the way down. default 0 |
+| xiao | `low_plunge` | `plunge_hits` | determine how many plunge falling hits you do on the way down. default 0 |
+| xingqiu | `skill` | `orbital` | whether or not orbital is in contact with target (resulting in hydro app). default 0 |
+| xingqiu | `burst` | `orbital` | whether or not orbital is in contact with target (resulting in hydro app). default 0 |
+| yanfei | `attack` | `travel` | projectile travel time. default 20 frames  |
+| yoimiya | `attack` | `travel` | projectile travel time. default 20 frames  |
+| zhongli | `skill` | `max` | max number times resonance can hit (simulate maybe out of range of a construct) |
+| zhongli | `skill` | `hold` | default 0 for skill tap. 1 for hold |
+| zhongli | `skill` | `hold_nosteele` | default 0. if 1 no stele will be created (i.e. shield only). `hold` will take precedence over this |
