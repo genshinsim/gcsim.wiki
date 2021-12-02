@@ -1,26 +1,13 @@
 # Getting started
 
-There are currently 3 ways you can use the sim:
+There are currently 2 main ways you can use the sim:
 
-- Through the website
-- Via the downloaded version in [releases](https://github.com/genshinsim/gsim/releases)
-- Using the command line tools (must build from source)
+- (Recommended) Using the desktop UI frontend version which can be found [here](https://github.com/genshinsim/gcsimui/releases)
+- Using the command line tools (must build from source), and is available in the main gcsim repository (the same one as where this wiki is hosted)
 
-## Website
+## Desktop UI version
 
-You can use the sim directly in your browser at [https://genshinsim.github.io/gsimweb/](https://genshinsim.github.io/gsimweb/)
-
-The browser version is identical to the downloaded version. However, performance will be much slower because everything is run in your browser and that is currently only single threaded (vs. the offline tool which uses up all the CPU in your computer).
-
-Also note that the webpage is rather large (~5mb at the time of the writing, hoping to reduce this in the future)
-
-## Desktop version
-
-You can download the latest development release from the [releases page](https://github.com/genshinsim/gsim/releases). These releases are built automatically whenever changes are pushed.
-
-The desktop version will spin up a local web server which (currently) serves the same webpage as the one on the website, but the calculation is done outside of your browser on your desktop instead. As a result the desktop version should be several times faster (10x faster on an AMD 3600X).
-
-Please note that in the future, the desktop UI ***may*** be discontinued in favor of focusing on the website.
+For more information about features of the Desktop UI version, please visit the getting started page on the main site [here](https://www.gcsim.app/getting-started).
 
 ## Command line tool
 
@@ -39,6 +26,15 @@ Filename                                                     |      Mean|       
        ../../config/raiden/national/guide/f2p/vanquisher.txt |  24657.12|  21594.90|  29989.50|   1217.77|     false|      3000|
 ```
 
+Below are some brief instructions on how to use the command line tools:
+* Download and install go, found [here](https://go.dev/)
+* Clone the gcsim repo or download it to a folder on your computer.
+* Navigate to [./main/cmd/gcsim](https://github.com/genshinsim/gcsim/tree/main/cmd/gcsim) on your computer.
+* Open up a command line in this folder, and then run `go build`.
+* You should see a new "gcsim.exe" file appear in the same directory, which you can then run.
+* The executable has several flags that can be used to change various settings. You can see documentation on these running `gcsim.exe -h`.
+* The various flags can be set like so `gcsim.exe -c="config/raiden/national/guide/f2p/vanquisher.txt" -print="false"`.
+
 # Running the sim
 
 ![ui](https://raw.githubusercontent.com/genshinsim/gsim/main/sample.PNG?raw=true "screenshot")
@@ -47,22 +43,14 @@ The core of the sim is the configuration  file, which is typed in the center tex
 
 ## Options
 
-The options panel to the bottom right contains some additional options required for running the sim. If in doubt, just leave it at default.
+There are a few main options required for running the sim, described below. In general, the only setting that most people will need to change is the duration.
 
-- *Iteration*: This is the number of iterations to run the simulation for. The higher the number of iterations the more accurate the average dps is (for a given config - note that this does not mean the configuration itself is necessarily accurate). However, the higher the number of iterations the longer the simulation will take. At the default setting of 300 iteration, the final dps number should be within +/- 500 dps of the true mean (guesstimated)
-- *Duration*: This is the duration of combat to simulate for in seconds
-- *Workers*: **not used in web version**
-- *Debug*: This will save the debug out put from one iteration (the very last one) so that the results can be viewed in the Debug tab
-
-## Generator
-
-The generator panel on the top right contains some helper functions for building the config file:
-
-- **Character**: This will pop up a window that lets you type in a character name and weapon and generate the corresponding line for that character's base states. Relies upon [genshin-db](https://github.com/theBowja/genshin-db)
-- **Artifacts**: This will generate some sample artifact main and substats. This is based on the substats used by Zakharov#5645 used in this Excel spreadsheets (don't have a link for this). In the future this may change depending on what's used in the theorycrafting community. Note that the generated config starts with `stats+=undefined`. You need to change the `undefined` to the character name that these artifacts are for
-- **Import JSON**: This will let you import JSON exports from other programs. However at the time of writing import from Genshin Optimizer is currently broken. Will be fixed in a future release
-- **Load Preload Config**: This will let you load a sample config created by others in the theorycrafting community. This is meant as a starting point for you to twinkle with. **At the time of writing, some of these configs are from an older version and are incompatible. This is being worked on**. More up to date sample configs can be found in the [config](https://github.com/genshinsim/gsim/tree/main/config) folder in the repo.
-- **Export Config**: Let's you save the current config to a text file.
+- *Duration*: This is the duration of combat to simulate for in seconds, and determines the time over which the default DPS figures are given. This an important setting as different team/weapon/artifact setups have different rotation lengths, and so to compare across these you don't want to cut combat off in the middle of a rotation. In general, we recommend one of the two following methods of determining duration:
+  - Simulating over a long duration: This is the easiest solution, but requires more time to run the full simulation. Simulating over a long duration (upwards of 180 seconds) will generally mean that rotation duration differences will get averaged out.
+  - Running for a multiple of a team's rotation duration: This is recommended for more precise comparisons. Most teams have a standard rotation duration, so just take that number and then multiply it by some value. Simulating over 1 rotation is usually not recommended as ER requirements and potential rotation desyncs will not be accounted for, so in general we recommend simulating for 2 or more rotations to ensure robustness.
+- *Iteration*: This is the number of iterations to run the simulation for. The higher the number of iterations the more accurate the average dps is for a given config (note that this does not mean the configuration itself is necessarily accurate). However, the higher the number of iterations the longer the simulation will take.
+- *Workers*: The number of individual worker threads to generate, which helps to parallelize the runs. This can usually be left at the default setting unless you are running something crazy
+- *Debug*: This will save the debug output from **only** the last run iteration of the sim so that the results can be viewed in the Debug tab. Note that this may not be representative of all runs, as things like weapon procs or rolling low on energy particle RNG can drastically affect how each rotation actually plays out. You can see a debug view for a different iteration by re-running the sim.
 
 ## Results
 
