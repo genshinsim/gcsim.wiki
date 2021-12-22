@@ -2,8 +2,8 @@
 
 Please see Discord readme channel for latest update on which characters are not yet implemented.
 
-- [Kazuha](https://github.com/genshinsim/gsim/wiki/characters/Kazuha)
-- [Chongyun](https://github.com/genshinsim/gsim/wiki/characters/Chongyun)
+- [Kazuha](https://github.com/genshinsim/gsim/wiki/Kazuha)
+- [Chongyun](https://github.com/genshinsim/gsim/wiki/Chongyun)
 
 ## Statuses
 
