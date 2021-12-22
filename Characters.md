@@ -2,10 +2,14 @@
 
 Please see Discord readme channel for latest update on which characters are not yet implemented.
 
+- [Kazuha](https://github.com/genshinsim/gsim/wiki/characters/Kazuha)
+- [Chongyun](https://github.com/genshinsim/gsim/wiki/characters/Chongyun)
+
 ## Statuses
 
 Statuses are tags that can be conditioned upon on the action list. The are referenced by `.status.<status name>` The following are valid statuses:
 
+<!-- prettier-ignore -->
 | character | status | description |
 | --- | --- | --- |
 | Albedo | `albedoc2` | Albedo C2 remaining duration |
@@ -49,12 +53,11 @@ Statuses are tags that can be conditioned upon on the action list. The are refer
 | Yoimiya | `aurousicd` | Yoimiya burst internal cooldown (i.e. if this value > 0 then attacks will not trigger Yoimiya burst damage) |
 | Yoimiya | `yoimiyaa2` | Yoimiya A2 (active effect) remaining duration |
 
-
 ## Tags
 
 Tags are also additional status that can be condition upon in the action list. However these are character specific and are referenced by `.tags.<char name>.<tag name>`
 
-
+<!-- prettier-ignore -->
 | character | tag | description |
 | --- | --- | --- |
 | Albedo | `elevator` | `1` if elevator is active, otherwise `0` |
@@ -71,6 +74,8 @@ Tags are also additional status that can be condition upon in the action list. H
 ## Params
 
 Params are additional info that can be passed to individual attack/skill/burst etc..
+
+<!-- prettier-ignore -->
 | character | ability | param | description |
 | --- | --- | --- | --- |
 | albedo | `burst` | `bloom` | number of bloom hits. default 2 |
