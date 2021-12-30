@@ -1,106 +1,221 @@
-Action lists are purely priority lists (modelled after WoW [simulationcraft](https://github.com/simulationcraft/simc)). The sim will scan down the list of actions starting with the first one and continuing until the first available is found. This is the action that will be executed. If nothing is found, nothing will be executed this frame and the list will be checked again the next, and so on.
+Action lists are purely priority lists (modelled after WoW [simulationcraft](https://github.com/simulationcraft/simc), but differing syntax). The sim will scan down the list of actions starting with the first one and continuing until the first available is found. This is the action that will be executed. If nothing is found, nothing will be executed this frame and the list will be checked again the next, and so on.
 
 Here's an example
 
 ```
-#use Xingqiu skill -> burst in those strict order; prevent swapping for 100 frames
-#collect orbs
-actions+=sequence_strict target=xingqiu exec=skill,burst lock=100;
-#use Xingqiu skill if Xingqiu energy is less than 80; prevent swapping for 100 frames to
-#collect orbs
-actions+=skill target=xingqiu if=.energy.xingqiu<80 lock=100;
-actions+=burst target=xingqiu;
-actions+=burst target=bennett;
-#use Xiangling skill -> burst in strict order
-actions+=sequence_strict target=xiangling exec=skill,burst;
-actions+=skill target=xiangling active=xiangling;
-#use Fischl burst if Xiangling has less than 70 energy and there's no Oz on the field; swap
-#to Xiangling immediately after execution (whenever CD is available) to collect orbs
-actions+=burst target=fischl if=.energy.xiangling<70&&.status.fischloz==0 swap=xiangling;
-actions+=skill target=fischl if=.energy.xiangling<70&&.status.fischloz==0 swap=xiangling;
-#use Fischl burst if oz is not on field
-actions+=burst target=fischl if=.status.fischloz==0;
-actions+=skill target=fischl if=.status.fischloz==0;
-#use Bennett E if Xiangling energy is less than 40; swap to Xiangling immediately after
-actions+=skill target=bennett if=.energy.xiangling<40 swap=xiangling;
-actions+=skill target=bennett;
-#these next 4 actions are just to fill in time between other actions i.e. autoattack if
-#we're stuck on xingqiu and swap cd is not up yet
-actions+=attack target=xiangling;
-actions+=attack target=xingqiu active=xingqiu;
-actions+=attack target=bennett active=bennett;
-actions+=attack target=fischl active=fischl;
+raidenshogun attack:4,dash,attack:4,dash,attack:4,dash,attack:2,charge +if=.status.raidenburst>0;
+
+# Additional check to reset at the start of the next rotation
+raidenshogun skill +if=.status.xianglingburst==0&&.energy.xingqiu>70&&.energy.xiangling>70;
+raidenshogun skill +if=.status.raidenskill==0;
+
+# Skill is required before burst to activate Kageuchi. Otherwise ER is barely not enough
+# For rotations #2 and beyond, need to ensure that Guoba is ready to go. Guoba timing is about 300 frames after XQ fires his skill
+xingqiu skill[orbital=1],burst[orbital=1],attack +if=.cd.xiangling.skill<300;
+
+# Bennett burst goes after XQ burst for uptime alignment. Attack to proc swords
+bennett burst,attack,skill +if=.status.xqburst>0&&.cd.xiangling.burst<180;
+
+# Only ever want to XL burst in Bennett buff and after XQ burst for uptime alignment
+xiangling burst,attack,skill,attack,attack +if=.status.xqburst>0&&.status.btburst>0;
+# Second set of actions needed in case Guoba CD comes off while pyronado is spinning
+xiangling burst,attack +if=.status.xqburst>0&&.status.btburst>0;
+xiangling skill ;
+
+# Raiden must burst after all others. Requires an attack to allow Bennett buff to apply
+raidenshogun burst +if=.status.xqburst>0&&.status.xianglingburst>0&&.status.btburst>0;
+
+# Funnelling
+bennett attack,skill +if=.status.xqburst>0&&.energy.xiangling<70 +swap_to=xiangling;
+bennett skill +if=.energy.xiangling<70 +swap_to=xiangling;
+bennett skill +if=.energy.xingqiu<80 +swap_to=xingqiu;
+bennett attack,skill +if=.status.xqburst>0 +if=.energy.raidenshogun<90 +swap_to=raidenshogun;
+
+xingqiu attack +if=.status.xqburst>0;
+xiangling attack +is_onfield;
+bennett attack +is_onfield;
+xingqiu attack +is_onfield;
+raidenshogun attack +is_onfield;
 ```
 
 ## Syntax
 
-**action+=** adds a new action, available actions are as follows:
 
-- `skill`, `burst`, `charge`, `high_plunge`, `low_plunge`, `aim`, `swap`, `dash`, `jump`
-- `sequence`
-- `sequence_strict`
-- `reset_sequence`
+Each line typically follows the following structure
 
-All action must have `target=<character name>`. Each action row can only specify one character. This does present a limitation in that you cannot write a combo involving multiple char in one line. However setting up the lines in proper priority order should be able to achieve the same results.
+`<char or command> <list of abilities> <flags>`
 
-The following are optional fields:
+For example
 
-| keyword | acceptable  values | info |                                                                                                                          
-| --- | --- | --- |
-| `if=` | see [conditional](https://github.com/genshinsim/gsim/wiki/Action-List#conditional) | see [conditional](https://github.com/genshinsim/gsim/wiki/Action-List#conditional) |
-| `swap=` | `any character name` | forcefully swap to a different character. can be used for funnelling orbs for example. note that if the action only takes 50 frames but there swap CD is 100 frames, the character will sit there for 50 frames doing nothing. in the case best use a `sequence_strict` and add an extra attack after whatever skill to use up the time. **DO NOT USE with `lock=`, your character will sit there and do nothing for the `lock` duration** |
-| `post=` | `dash` `jump` | **not implemented** use dash or jump immediately after the action or sequence
-| `lock=` | int value in frames | force the sim to stay on this character for the specify number of frames. the sim does by increasing the swap cooldown timer basically making any actions of a different character not available for this amount of time |
-| `active=` | `any character name` | execute this action only if this character is already active |
-| `once` | no value accepted | execute this line only once; will not be executed again. good for combo starts |
-| `actionlock=` | int value in frames | the sim cannot execute this action for specified frame numbers after executing it once. could be used if you want to execute certain skills such as Bennett E but only once every so often |
+`bennett skill,attack,burst,attack /if=.xx.xx.xx>1 /swap=xiangling /onfield /limit=1 /try=1 /timeout=100 /noswap=50`
 
-**every action line must be terminated with `;`** newlines are ignored. This allows you to write actions with long conditionals across multiple lines like the following:
+
+## Starting line
+
+Each line needs to start either with a character name (i.e. `albedo`, `amber`, etc...) or a command
+
+The following are valid commands
+
+- `chain` (and the related `<macro>:`)
+- `wait_for`
+- `reset_limit`
+- `wait` (calc mode only)
+
+
+### `char`
+
+This specifies a list of abilities to be executed by the character. 
+
+**IMPORTANT**: Note that all the abilities in the list **must be ready** before this line can be executed. The exception to this is if they `+try` flag is set.
+
+See list of abilities below for valid abilities.
+
+### `chain`
+
+`chain` allow you to execute a list of macros.
+
+Macro are a way to shortcut a certain sequence of actions. Macros can only be used in `chain`.
+
+All macros must be declared **before** they are used in a chain. Otherwise the configuration file will not run.
+
+Macros starts with an `identifier` representing the name of the macro as is followed by `:`. Examples:
 
 ```
-#chain skill into burst if both skill and burst are ready, stay for at least 100 frames
-actions+=sequence_strict 
-	target=Xingqiu 
-	exec=skill,burst
-	lock=100
-	if=.cd.Xingqiu.burst<>0;
+xq_seq:xingqiu skill[orbital=1],burst[orbital=1],attack;
+bt_seq:bennett burst,skill;
 ```
 
-Anything after a `#` is considered a comment and will be ignored by the parser.
+Macros can also be commands
 
-### Ability params
+```
+wait_for_bt:wait_for particles value=bennett max=100;
+startover:reset_limit  # Not sure why you would want to chain a reset_limit but it's acceptable.
+```
 
-Parameters can be pass to the following abilities `skill` `burst` `aim` `charge` `attack` `high_plunge` `low_plunge`. Parameter takes the for of a optional square bracket `[]` enclosing a key (string) value pair (integer) such as `[orbitial=1]`. See [character](https://github.com/genshinsim/gsim/wiki/Characters) page for details.
+Macros **should not** include any optional flags. Doing so may cause undefined behavior in your simulation.
 
-### Sequence and Strict Sequence
 
-`sequence` and `sequence_strict` are actions that must be executed in order. They must have `exec=?:?` specified. For example `actions+=sequence_strict target=ganyu exec=skill,burst,attack`. The accepted values in `exec` is the same as the basic actions
+The chain command itself is subject to the same format as any regular line.
 
-In `sequence`, the sim will execute one of sub-action but will not immediately execute the next sub-action. Instead, the sim will go back through the action list again and execute the first one available. The next time the sim arrives at this sequence, it will then execute the next sub-action on this sequence list. Only the next action on this `sequence` list has to be available for the sim to consider this action row as available.
+`chain bt_seq,wait_for_bt,xq_seq,startover +if=.xx.xx.xx>1 +swap_to=xiangling +limit=1 +try=1;`
 
-In `sequence_strict`, the sim will execute all of the sub-actions in order and cannot be stopped. All of the actions on the sequence has to be available.
+By default, if the `+try` flag is not set then every ability in each macro must be ready before this chain will be executed. Other wise only the first action of the first ability in the chain needs to be ready.
 
-**avoid using `swap` in sequence `exec`, behaviour is currently undefined**
+Note that the following flags cannot be assigned to `chain` as they wouldn't make sense:
 
-**currently not implemented** `sequence` can be forcefully reset via `reset_sequence`. `reset_sequence` will be considered available for execution only if the next sub-action on the `sequence` is not the very first one. This is best used with some time of condition.
+- `+is_onfield`
 
-**todo** `sequence` may require some sort of additional reset syntax on swap for example
+### `wait_for`
 
-### Conditional
+`wait_for` tells the simulator to until certain conditions are met before executing the next action. The length of wait depends on the flags set. Examples:
+
+```
+# wait
+wait_for mods value=.xiangling.bennett-buff==1 max=100;
+wait_for particles value=xiangling max=100;
+wait_for time max=10;
+wait_for time max=100 +filler=attack[param=1];
+```
+
+The `wait_for` command is followed by one of the three options
+
+- `mods`: for conditional vs a character stat mod being active
+- `particles`: for conditional upon receiving a particle
+- `time`: for waiting for a set amount of time
+
+The `value` field is required for either `mods` or `particles`. `value` is either in the format of `.character.buffname` for `mods` OR `source` for `particles`
+
+The `max` field must also be set. This is the maximum length the simulator will wait. For example, if `max` is set to 100, then regardless of the condition, the maxmium duration the simulator will wait is 100 frames. You can set `max` to -1 if there is no max.
+
+There is also an optional flag `+filler`. Example: `+filler=attack[param=1]`. Filler is an action that the simulator will try and execute while waiting. This action can be any of the valid actions (**except `swap`**). There should only be one action followed by `filler`. Note that if you try to fill with `burst`, nothing may happen as `burst` may not be ready.
+
+### `reset_limit`
+
+`reset_limit` resets all lines with `/limit` flag (i.e. set their usage count to 0)
+
+### `wait` **CALC MODE ONLY**
+
+This is a calc mode only command. It can set one of the following 2 ways:
+
+- `wait 10;` This tells the simulator in calc mode to wait for 10 frames
+- `wait until 1000;` This tells the simulator to wait until frame 1000
+
+This command has no effect in regular simulations
+
+
+## List of abilities
+
+This should be a comma separated list of abilities. Params can be passed into each ability via square brackets. For example:
+
+`skill[orbital=1],attack,burst[orbital=1]`
+
+`:x` can be used as a short form to repeat certain abilitiy. For example:
+
+`attack[travel=50]:4`
+
+This will repeat attack, with params `[travel=50]` 4 times. Common usage would be something like:
+
+`raidenshongun attack:4,charge,attack:4,charge`
+
+Which is basically N4C N4C.
+
+**DO NOT WRITE `skill:4` UNLESS THE SKILL CAN BE USED 4 TIMES WITH NO COOLDOWN**. Otherwise the simulator will set there waiting for the next time skill comes back up. Similarly don't do this with `burst`. 
+
+Following is valid list of abilities
+
+- `skill`
+- `burst`
+- `attack`
+- `charge`
+- `high_plunge`
+- `low_plunge`
+- `proc`
+- `aim`
+- `dash`
+- `jump`
+- `swap`
+
+## Flags
+
+These are additional key words that can be added after the list of abilities that modify how the action is executed
+
+- `+if`: condition that must be fulfiled before this line can be executed. See conditionals section below
+- `+swap_to`: forcefully swap to another char after this line has finished. **DO NOT USE together with `+swap_lock=`, your character will sit there and do nothing for the `swap_lock` duration**
+- `+swap_lock`: force the sim to stay on this character for x frames. **DO NOT USE together with `+swap_to=`, your character will sit there and do nothing for the `swap_lock` duration**
+- `+is_onfield`: this line can only be used if this character is already on field (does not work in `chain`)
+- `+label`: a name for this line; can't have duplicated labels
+- `+needs`: this line can only be executed if the previous action is the referred to label
+- `+limit`: number of times this line can be executed (replaces once)
+- `+timeout`: this line cannot be executed again for x number of frames
+- `+try`: if this flag is set, then this line will execute as long as first ability in the list is executable. If flag is set to 1, then if the sim will keep trying to execute the next ability in the list even if it's not ready (even if it means waiting forever). If flag is set to 0, then if the next ability is not ready immediately after the previous ability, the next ability along with the rest of the sequence will be dropped
+
+
+
+## Conditionals
 
 Conditions can be specified for each action. Conditions consists of two parts, the condition itself, and the logical operators linking multiple conditions
 
+In general, `+if` follows the following structure
+
+`+if=.field1.field2.field3<operator><int value>`
+
+For example
+
+`+if=.tags.albedo.elevator==1`
+
+
 Conditions are specified in the following format `.field1.field2.field3<op><val>`. Fields are as follows:
 
-| field1 | field2 | field3 | description |
-| --- | --- | --- | --- |
-| `energy` | `any char name` | none | specified char's current energy |
-| `cd`| `any char name` | `skill` `burst`| cooldown remaining on skill/burst in frames |
-| `stam`| none | none | player's current stamina |
-| `status` | see each character | none | these are character specialized statuses, usually used to keep track of buffs |
-| `tags` | `any char name` | see each character | these are character specialized tags as defined by each character|
-| `debuff` | `res` or `def` | `debuff tag` | specific debuffs, see debuff section below on currently acceptable tags|
-| `element` | `pryo` `hydro` `cryo` `electro` `frozen` `ec` | none | `1` if the specified element exists, `0` otherwise|
+| field1 | field2 | field3 | field4 | description |
+| --- | --- | --- | --- | --- |
+| `energy` | `any char name` | none | none |specified char's current energy |
+| `cd`| `any char name` | `skill` `burst`|none | cooldown remaining on skill/burst in frames |
+| `stam`| none | none | none |player's current stamina |
+| `status` | see each character | none | none |these are character specialized statuses, usually used to keep track of buffs |
+| `tags` | `any char name` | see each character none || these are character specialized tags as defined by each character|
+| `debuff` | `res` or `def` | `t1` or `t2` etc...| `debuff tag` | specific debuffs, see debuff section below on currently acceptable tags|
+| `element` | `pryo` `hydro` `cryo` `electro` `frozen` `ec` | `t1` or `t2` etc... | `1` if the specified element exists, `0` otherwise|
+| `ready`| `any char name` | `skill` `burst`|none | shorthand to check both cooldown and energy is ready |
 
 `<op>` can be any one of the following: `==` `!=` `>` `>=` `<` `<=`
 
@@ -113,6 +228,6 @@ Conditions can be chained together using the following logical operators:
 
 Brackets are also accepted to specify the order of operations. Example as follows:
 
-`actions+=skill target=xingqiu if=.cd.xingqiu.burst<120&&(.energy.xingqiu<80||.energy.xiangling<80)`
+`xingqiu skill +if=.cd.xingqiu.burst<120&&(.energy.xingqiu<80||.energy.xiangling<80)`
 
 This will execute the conditions of `(.energy.xingqiu<80||.energy.xiangling<80)` first
