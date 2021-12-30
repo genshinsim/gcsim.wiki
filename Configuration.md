@@ -6,32 +6,39 @@ The configuration file can be roughly broken into 3 parts:
 - enemy data
 - rotation data
 
-The sample config [folder](https://github.com/genshinsim/gsim/tree/main/config) has many examples that you can take a look at.
+There are many sample action lists you can take a look at one the [website](https://www.gcsim.app/db).
 
-The config file is read by the sim line by line. Each configuration line must be terminated with a `;`. This is so that a single configuration can span multiple lines to allow easier readability.
+The config file is read by the sim line by line. Each configuration line **must be terminated** with a `;`. This is so that a single configuration can span multiple lines to allow easier readability.
 
 For example, instead of writing:
 
-`char+=xingqiu ele=hydro lvl=70 hp=8352 atk=165 def=619 cr=0.05 cd=0.50 atk%=.18 cons=6 talent=1,8,8;`
+`xingqiu char lvl=70/80 cons=2 talent=6,8,8;`
 
 We can write
 
 ```
-char+=xingqiu
-   ele=hydro
-   lvl=70 hp=8352 atk=165 def=619 cr=0.05 cd=0.50 #this is 70/80
-   atk%=.18 #ascension bonus
-   cons=6
-   talent=1,8,8;
+xingqiu char
+   lvl=70/80
+   cons=2
+   talent=6,8,8;
+```
+
+White spaces are ignored as well so the following is equally valid.
+
+```
+xingqiu char
+   lvl = 70 / 80
+   cons = 2
+   talent = 6, 8, 8;
 ```
 
 ## Run options
 
-**This setting can be ignored if you are using the UI**
+**This setting is only applicable to command line tool. UI will ignore this**
 
-For usage with the shared c-lib, you can specify the run options with the following configuration. 
+You can specify run options directly in the config file
 
-`options mode=average iteration=1000 duration=90 simhp=0;`
+`options debug=true iteration=5000 duration=90 workers=24`
 
 ## Comments
 
@@ -41,52 +48,32 @@ Any text following a `#` is treated as a comment and will be ignored until the e
 
 Character data can be roughly broken into 4 parts:
 
-- `char` data such as level, base stats, cons, talents, etc..
-- `weapon` data such as weapon base stats, refine
-- `art` or artifact data, for set bonuses
-- `stats` for any character stats
+- `<name> char` data such as level, base stats, cons, talents, etc..
+- `<name> add weapon=<weapon name>` data such as weapon base stats, refine
+- `<name> add set=<set name>` or artifact data, for set bonuses
+- `<name> add stats` for any character stats
 
-### `char`
+For example:
 
-Any characters to be used by sim must be added first via a `char+=<char name>` configuration line. The following fields are mandatory:
+```
+bennett char lvl=70/80 cons=2 talent=6,8,8 +params=[a=1];
+bennett add weapon="favoniussword" refine=1 lvl=90/90 +params=[b=2];
+bennett add set="noblesseoblige" count=4 +params=[c=1];
+bennett add stats hp=4780 atk=311 er=0.518 pyro%=0.466 cr=0.311 ; #main
+bennett add stats hp=717 hp%=0.058 atk=121 atk%=0.635 def=102 em=42 er=0.156 cr=0.128 cd=0.265 ; #subs
+```
 
-- `ele`
-- `lvl`
-- `cons`
-- `talent`
+An optional param flag may be added to the character, the weapon, or the set via the `+params` flag. This optional param is defined by each character and may include things such as Serpent Spine starting stacks.
 
-While not strictly mandatory, the following fields should also be present
-
-- `hp`
-- `atk`
-- `def`
-- `cr`
-- `cd`
-
-These represents a character's base stats.
-
-Optional fields can include any additional [stats](https://github.com/genshinsim/gsim/wiki/Config#stat-types) (representing any ascension bonus etc...)
-
-Note that `atk` `hp` and `def` as defined in the `char+=` line are special in that these are **base** stat value, not to be confused with additional flat atk/hp/def in artifacts. So while you can skip a step and put all your artifact stats all on this one line, any flat atk/hp/def still has to go on a separate line.
-
-Example:
-
-`char+=ganyu ele=cryo lvl=90 hp=9797 atk=335 def=630 cr=0.05 cd=0.884 cons=1 talent=10,6,6;`
-
-Note that for her `cd` we put `0.884` to reflect her ascension bonus.
-
-### `weapon`
-
+With the except of the stats (i.e. `hp`, `atk`, etc...), all other fields not starting with a `+` are mandatory
 
 ## Enemy
 
 Enemy example:
 
-`target+="dummy" lvl=88 pyro=0.1 dendro=0.1 hydro=0.1 electro=0.1 geo=0.1 anemo=0.1 physical=.1 cryo=.1;`
+`target lvl=88 pyro=0.1 dendro=0.1 hydro=0.1 electro=0.1 geo=0.1 anemo=0.1 physical=.1 cryo=.1;`
 
 There must be at least one enemy in the config file. You can have multiple enemies to simulate multi target situation. Each enemy does not have to have the same resistance etc...
-
-The name of the enemy is irrelevant and is only for readability purposes (i.e. `+="dummy"`). Note the quotation marks. When in doubt, just use the example name and change the level/resistance to your desire.
 
 ## Rotation
 
@@ -95,8 +82,17 @@ See [Action List](https://github.com/genshinsim/gsim/wiki/Action-List)
 ## Simulating taking damage
 
 ```
-hurt+=once interval=300 amount=100,200 ele=pyro #once at frame 300 (or nearest)
-hurt+=every interval=300,600 amount=100,200 ele=physical #randomly 100 to 200 dmg every 300 to 600 frames
+hurt once interval=300 amount=100,200 ele=pyro #once at frame 300 (or nearest)
+hurt every interval=300,600 amount=100,200 ele=physical #randomly 100 to 200 dmg every 300 to 600 frames
 ```
 
 Sim can deal random amount of damage (uniformly distributed) to the active char randomly either once at a set time, or every so often at a set interval (picked randomly between this interval, uniformly distributed)
+
+## Simulating energy
+
+```
+energy once interval=300 amount=1; #once at frame 300, drop 1 small particle
+energy every interval=200,300 amount=1;
+```
+
+Energy behaves similar to taking damage
