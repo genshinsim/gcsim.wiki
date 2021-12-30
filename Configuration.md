@@ -79,6 +79,12 @@ There must be at least one enemy in the config file. You can have multiple enemi
 
 See [Action List](https://github.com/genshinsim/gsim/wiki/Action-List)
 
+## Active char
+
+There must be a line in the configuration that defines the active character. Otherwise sim will not run. Example:
+
+`active xiangling;`
+
 ## Simulating taking damage
 
 ```
