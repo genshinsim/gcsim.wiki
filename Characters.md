@@ -24,6 +24,8 @@ Statuses are tags that can be conditioned upon on the action list. The are refer
 | Eula | `eulaq` | Eula burst active duration; if > 0, then her burst is currently active and acquiring stacks |
 | Fischl | `fischloz` | Fischl oz active duration (i.e. how many more frames Oz will be onfield for) |
 | Ganyu | `ganyuc6` | Ganyu C6 (active effect) remaining duration (i.e. if this value > 0 then the next CA will be "instant") |
+| Gorou | `generalwarbanner` | Gorou E buff |
+| Gorou | `generalglory` | Gorou Q buff |
 | Hutao | `paramita` | Hutao Paramita duration |
 | Hutao | `htbb` | Hutao Blood Blossom duration |
 | Jean | `jeanq` | Jean burst field duration |
