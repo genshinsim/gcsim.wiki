@@ -2,9 +2,6 @@
 
 Please see Discord readme channel for latest update on which characters are not yet implemented.
 
-- [Kazuha](https://github.com/genshinsim/gsim/wiki/Kazuha)
-- [Chongyun](https://github.com/genshinsim/gsim/wiki/Chongyun)
-
 ## Statuses
 
 Statuses are tags that can be conditioned upon on the action list. The are referenced by `.status.<status name>` The following are valid statuses:
@@ -40,6 +37,8 @@ Statuses are tags that can be conditioned upon on the action list. The are refer
 | Raiden | `raidenburst` | Raiden burst (active effect) remaining duration |
 | Rosaria | `rosariaburst` | Rosaria burst duration |
 | Sara | `sarabuffx` | Sara buff or character; **Replace x with character name** For example `sarabuffraidenshogun` `sarabuffbennett` etc...|
+| Shenhe | `shenhequill` | Shenhe quill (timer only) remaining duration |
+| Shenhe | `shenheburst` | Shenhe burst (active effect) remaining duration |
 | Sucrose | `sucrosea4` | Sucrose A4 (active effect) remaining duration |
 | Sucrose | `sucroseburst` | Sucrose burst (active effect) remaining duration |
 | Xiangling | `xianglingguoba` | Xiangling skill (active effect) remaining duration |
@@ -50,6 +49,7 @@ Statuses are tags that can be conditioned upon on the action list. The are refer
 | Xingqiu | `xqorb` | Xingqiu sword orbital (active effect) remaining duration |
 | Xingqiu | `xqburst` | Xingqiu burst (active effect) remaining duration |
 | Yanfei | `yanfeiburst` | Yanfei burst duration |
+| Yun Jin | `yunjinburst` | Yun Jin burst duration |
 | Yoimiya | `yoimiyaskill` | Yoimiya skill (active effect) remaining duration |
 | Yoimiya | `aurous` | Yoimiya burst (active effect) remaining duration |
 | Yoimiya | `aurousicd` | Yoimiya burst internal cooldown (i.e. if this value > 0 then attacks will not trigger Yoimiya burst damage) |
@@ -67,10 +67,12 @@ Tags are also additional status that can be condition upon in the action list. H
 | Eula | `grimheart` | number of grimheart stacks |
 | Lisa | `stack` | number of E stacks |
 | Ningguang | `jade` | number of jades |
+| Shenhe | `quills_{character name}` | Number of quill stacks remaining depending on the character. For example, .tags.shenhe.quills_ganyu |
 | Sucrose | `eCharge` | number of charges on her skill |
 | Xiao | `a4` | number of a4 stacks |
 | Xiao | `eCharge` | number of charge on his skill |
 | Yanfei | `seal` | number of seals |
+| Yun Jin | `burststacks_{character name}` | Number of burst stacks remaining depending on the character. For example, .tags.yunjin.burststacks_zhongli |
 | Zhongli | `shielded` | whether or not his shield (from hold E) is active; `1` if active |
 
 ## Params
@@ -127,6 +129,7 @@ Params are additional info that can be passed to individual attack/skill/burst e
 | sara | `aim` | `weak_point` | whether or not to hit weak point. default false |
 | sara | `skill` | `wave_cluster_hits` | use numbers in each slot to control the # of hits. So for center hit, then 3 hits from each wave, set wave_cluster_hits=33331 |
 | sara | `skill` | `waveAttackProcs` | used to determine which waves proc the attack buff. same format as wave_cluster_hits |
+| shenhe | `skill` | `hold` | 0 for press (default), 1 for hold |
 | tartaglia | `attack` | `travel` | projectile travel time. default 20 frames (range mode only) |
 | tartaglia | `aim` | `travel` | projectile travel time. default 20 frames (range mode only) |
 | tartaglia | `aim` | `hitWeakPoint` | hit weak point for aimed shot. default 0 (false) |
@@ -140,6 +143,8 @@ Params are additional info that can be passed to individual attack/skill/burst e
 | xingqiu | `burst` | `orbital` | whether or not orbital is in contact with target (resulting in hydro app). default 0 |
 | yanfei | `attack` | `travel` | projectile travel time. default 20 frames  |
 | yoimiya | `attack` | `travel` | projectile travel time. default 20 frames  |
+| yunjin | `skill` | `a1` | set this to 1 for A1 skill effect using skill press frame count (i.e., the minimum frames possible) |
+| yunjin | `skill` | `hold` | default 0 for skill press, 1 for first charge level, and 2 for second charge level, using the appropriate frame counts. |
 | zhongli | `skill` | `max` | max number times resonance can hit (simulate maybe out of range of a construct) |
 | zhongli | `skill` | `hold` | default 0 for skill tap. 1 for hold |
 | zhongli | `skill` | `hold_nosteele` | default 0. if 1 no stele will be created (i.e. shield only). `hold` will take precedence over this |
