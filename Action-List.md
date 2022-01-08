@@ -177,17 +177,17 @@ Following is valid list of abilities
 
 ## Flags
 
-These are additional key words that can be added after the list of abilities that modify how the action is executed
+These are additional key words that can be added after the list of abilities that modify how the action is executed. Most of these key words can be used by simply adding them after a command, such as `zhongli attack +if=.cd.xingqiu.burst<120 +limit=1`.
 
 - `+if`: condition that must be fulfiled before this line can be executed. See conditionals section below
 - `+swap_to`: forcefully swap to another char after this line has finished. **DO NOT USE together with `+swap_lock=`, your character will sit there and do nothing for the `swap_lock` duration**
 - `+swap_lock`: force the sim to stay on this character for x frames. **DO NOT USE together with `+swap_to=`, your character will sit there and do nothing for the `swap_lock` duration**
-- `+is_onfield`: this line can only be used if this character is already on field (does not work in `chain`)
+- `+is_onfield`: this line can only be used if this character is already on field (does not work in `chain`). Does not have a value, so just use it like `zhongli attack +is_onfield`
 - `+label`: a name for this line; can't have duplicated labels
 - `+needs`: this line can only be executed if the previous action is the referred to label
 - `+limit`: number of times this line can be executed (replaces once)
 - `+timeout`: this line cannot be executed again for x number of frames
-- `+try`: if this flag is set, then this line will execute as long as first ability in the list is executable. If flag is set to 1, then if the sim will keep trying to execute the next ability in the list even if it's not ready (even if it means waiting forever). If flag is set to 0, then if the next ability is not ready immediately after the previous ability, the next ability along with the rest of the sequence will be dropped
+- `+try`: if this flag is set, then this line will execute as long as first ability in the list is executable. If flag is set to `wait`, then if the sim will keep trying to execute the next ability in the list even if it's not ready (even if it means waiting forever). If flag is set to `drop`, then if the next ability is not ready immediately after the previous ability, the next ability along with the rest of the sequence will be dropped.
 
 
 
