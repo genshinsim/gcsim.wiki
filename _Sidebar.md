@@ -2,6 +2,7 @@
 - [Known issues](https://github.com/genshinsim/gsim/wiki/Issues)
 - [Configuration](https://github.com/genshinsim/gsim/wiki/Configuration)
 - [Characters](https://github.com/genshinsim/gsim/wiki/Characters)
+> [Action Lists](https://github.com/genshinsim/gsim/wiki/Action_Lists)
 - [Weapons](https://github.com/genshinsim/gsim/wiki/Weapons)
 - [Artifacts](https://github.com/genshinsim/gsim/wiki/Artifacts)
 - [Developers](https://github.com/genshinsim/gsim/wiki/Developers)
