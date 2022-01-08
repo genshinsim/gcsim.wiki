@@ -70,6 +70,31 @@ This specifies a list of abilities to be executed by the character.
 
 See list of abilities below for valid abilities.
 
+### `wait_for`
+
+`wait_for` tells the simulator to until certain conditions are met before executing the next action. The length of wait depends on the flags set. You can use `wait_for` in a standalone fashion as in the below examples, but they are generally much more useful when you chain them with other actions. Please see the `chain` section below for details.
+
+Examples:
+```
+# wait
+wait_for mods value=.xiangling.bennett-buff==1 max=100;
+wait_for particles value=xiangling max=100;
+wait_for time max=10;
+wait_for time max=100 +filler=attack[param=1];
+```
+
+The `wait_for` command is followed by one of the three options
+
+- `mods`: for conditional vs a character stat mod being active
+- `particles`: for conditional upon receiving a particle
+- `time`: for waiting for a set amount of time
+
+The `value` field is required for either `mods` or `particles`. `value` is either in the format of `.character.buffname` for `mods` OR `source` for `particles`
+
+The `max` field must also be set. This is the maximum length the simulator will wait. For example, if `max` is set to 100, then regardless of the condition, the maxmium duration the simulator will wait is 100 frames. You can set `max` to -1 if there is no max.
+
+There is also an optional flag `+filler`. Example: `+filler=attack[param=1]`. Filler is an action that the simulator will try and execute while waiting. This action can be any of the valid actions (**except `swap`**). There should only be one action followed by `filler`. Note that if you try to fill with `burst`, nothing may happen as `burst` may not be ready.
+
 ### `chain`
 
 `chain` allow you to execute a list of macros.
@@ -105,29 +130,6 @@ Note that the following flags cannot be assigned to `chain` as they wouldn't mak
 
 - `+is_onfield`
 
-### `wait_for`
-
-`wait_for` tells the simulator to until certain conditions are met before executing the next action. The length of wait depends on the flags set. Examples:
-
-```
-# wait
-wait_for mods value=.xiangling.bennett-buff==1 max=100;
-wait_for particles value=xiangling max=100;
-wait_for time max=10;
-wait_for time max=100 +filler=attack[param=1];
-```
-
-The `wait_for` command is followed by one of the three options
-
-- `mods`: for conditional vs a character stat mod being active
-- `particles`: for conditional upon receiving a particle
-- `time`: for waiting for a set amount of time
-
-The `value` field is required for either `mods` or `particles`. `value` is either in the format of `.character.buffname` for `mods` OR `source` for `particles`
-
-The `max` field must also be set. This is the maximum length the simulator will wait. For example, if `max` is set to 100, then regardless of the condition, the maxmium duration the simulator will wait is 100 frames. You can set `max` to -1 if there is no max.
-
-There is also an optional flag `+filler`. Example: `+filler=attack[param=1]`. Filler is an action that the simulator will try and execute while waiting. This action can be any of the valid actions (**except `swap`**). There should only be one action followed by `filler`. Note that if you try to fill with `burst`, nothing may happen as `burst` may not be ready.
 
 ### `reset_limit`
 
