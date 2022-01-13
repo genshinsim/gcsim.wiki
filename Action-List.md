@@ -120,7 +120,7 @@ startover:reset_limit  # Not sure why you would want to chain a reset_limit but 
 Macros **should not** include any optional flags. Doing so may cause undefined behavior in your simulation.
 
 
-The chain command itself is subject to the same format as any regular line.
+The chain command itself is subject to the same format as any regular line - below is an example using the above commands, which uses Bennett burst + skill, then waits on Bennett until he collects his particles before swapping to Xingqiu. After the entire sequence is over it then swaps to Xiangling.
 
 `chain bt_seq,wait_for_bt,xq_seq,startover +if=.xx.xx.xx>1 +swap_to=xiangling +limit=1 +try=1;`
 
