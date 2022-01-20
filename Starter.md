@@ -5,6 +5,8 @@ There are currently 2 main ways you can use the sim:
 - (Recommended) Using the desktop UI frontend version which can be found [here](https://github.com/genshinsim/gcsimui/releases)
 - Using the command line tools (must build from source), and is available in the main gcsim repository (the same one as where this wiki is hosted)
 
+The rest of this page goes into several high level details about the sim operation. We also have a somewhat extensive practical guide for people who are interested in getting up and running via examples available as a work-in-progress [here](https://docs.google.com/document/d/10ubLKOX8_apGvzEaGD1O4OoO1aZBFOzuObQODuv3f-g/edit?usp=sharing).
+
 ## Desktop UI version
 
 For more information about features of the Desktop UI version, please visit the getting started page on the main site [here](https://www.gcsim.app/getting-started).
