@@ -84,12 +84,14 @@ Params are additional info that can be passed to individual attack/skill/burst e
 | --- | --- | --- | --- |
 | albedo | `burst` | `bloom` | number of bloom hits. default 2 |
 | aloy | `attack` | `travel` | projectile travel time. default 20 frames |
+| aloy | `aim` | `weakspot` | Hit weakspot with aimed shot. default 0 (false), 1 for true  |
 | aloy | `skill` | `bomblets` | default 2 |
 | aloy | `skill` | `bomblet_coil_stacks` | default 2 |
 | aloy | `skill` | `delay` | default 0 |
 | amber | `attack` | `travel` | projectile travel time. default 20 frames  |
 | amber | `aim` | `travel` | projectile travel time. default 20 frames  |
 | amber | `aim` | `bunny` | shoot the bunny (for C2+ only). default 0 (false). no damage if 1 (true) |
+| amber | `aim` | `weakspot` | Hit weakspot with aimed shot. default 0 (false), 1 for true  |
 | amber | `skill` | `hold` | frames to hold bunny for (for throwing). default 0 |
 | beidou | `skill` | `counter` | number of counter hits. default 0. 2 for perfect counter. does not affect frames |
 | bennett | `skill` | `hold` | default 0 for skill tap. 1 for short hold, 2 for long hold |
@@ -103,8 +105,10 @@ Params are additional info that can be passed to individual attack/skill/burst e
 | fischl | `attack` | `travel` | projectile travel time. default 20 frames  |
 | ganyu | `attack` | `travel` | projectile travel time. default 20 frames  |
 | ganyu | `aim` | `travel` | projectile travel time. default 20 frames  |
+| ganyu | `aim` | `weakspot` | Hit weakspot with aimed shot. default 0 (false), 1 for true  |
 | ganyu | `skill` | `bloom` | bloom delay from projectile landing default 20 frames |
 | ganyu | `burst` | `radius` | radius of the targets. default 1m |
+| gorou | `aim` | `weakspot` | Hit weakspot with aimed shot. default 0 (false), 1 for true  |
 | hutao | `burst` | `targets` | number of targets to simulate burst hitting for healing purposes. actual number of target in sim ignored |
 | jean | `skill` | `hold` | hold duration for Jean skill. default 0. require > 60 to trigger C1 |
 | jean | `skill` | `enter` | number of times enemy enters field. default 0 |
@@ -126,16 +130,17 @@ Params are additional info that can be passed to individual attack/skill/burst e
 | rosaria | `skill` | `nobehind` | default 0. 1 for striking behind for A2 purposes |
 | sara | `attack` | `travel` | projectile travel time. default 20 frames  |
 | sara | `aim` | `travel` | projectile travel time. default 20 frames  |
-| sara | `aim` | `weak_point` | whether or not to hit weak point. default false |
+| sara | `aim` | `weakspot` | Hit weakspot with aimed shot. default 0 (false), 1 for true  |
 | sara | `skill` | `wave_cluster_hits` | use numbers in each slot to control the # of hits. So for center hit, then 3 hits from each wave, set wave_cluster_hits=33331 |
 | sara | `skill` | `waveAttackProcs` | used to determine which waves proc the attack buff. same format as wave_cluster_hits |
 | shenhe | `skill` | `hold` | 0 for press (default), 1 for hold |
 | tartaglia | `attack` | `travel` | projectile travel time. default 20 frames (range mode only) |
 | tartaglia | `aim` | `travel` | projectile travel time. default 20 frames (range mode only) |
-| tartaglia | `aim` | `hitWeakPoint` | hit weak point for aimed shot. default 0 (false) |
+| tartaglia | `aim` | `weakspot` | Hit weakspot with aimed shot. default 0 (false), 1 for true  |
 | tartaglia | `charge` | `hitWeakPoint` | hit weak point for charge attack in melee mode. default 0 (false) |
 | venti | `attack` | `travel` | projectile travel time. default 20 frames  |
 | venti | `aim` | `travel` | projectile travel time. default 20 frames  |
+| venti | `aim` | `weakspot` | Hit weakspot with aimed shot. default 0 (false), 1 for true  |
 | venti | `skill` | `hold` | default 0 for skill tap. 1 for hold |
 | xiao | `high_plunge` | `plunge_hits` | determine how many plunge falling hits you do on the way down. default 0 |
 | xiao | `low_plunge` | `plunge_hits` | determine how many plunge falling hits you do on the way down. default 0 |
