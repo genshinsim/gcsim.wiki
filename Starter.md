@@ -41,7 +41,7 @@ Below are some brief instructions on how to use the command line tools:
 
 ![ui](https://raw.githubusercontent.com/genshinsim/gsim/main/sample.PNG?raw=true "screenshot")
 
-The core of the sim is the configuration  file, which is typed in the center textbox on the main UI (under Sim tab). The configuration file contains all the information (minus some run options, which are configured in the options box on the bottom right) that the sim requires to simulate team dps. You can find more information how how to write a configuration file in the (Configuration)[https://github.com/genshinsim/gsim/wiki/Configuration] section of the wiki.
+The core of the sim is the configuration  file, which is typed in the center textbox on the main UI (under Sim tab). The configuration file contains all the information (minus some run options, which are configured in the options box on the bottom right) that the sim requires to simulate team dps. You can find more information how how to write a configuration file in the [Configuration](https://github.com/genshinsim/gsim/wiki/Configuration) section of the wiki.
 
 ## Options
 
