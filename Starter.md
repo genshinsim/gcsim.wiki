@@ -13,7 +13,7 @@ For more information about features of the Desktop UI version, please visit the 
 
 ## Command line tool
 
-For the more advanced users, you can use the command line tool found [here](https://github.com/genshinsim/gsim/tree/main/cmd/gsim). There are some additional features in the command line tool such as the ability to run multiple config files in one go, producing an output that looks like the following (**numbers are for illustration purposes only**):
+For the more advanced users, you can use the command line tool found [here](https://github.com/genshinsim/gcsim/tree/main/cmd/gcsim). There are some additional features in the command line tool such as the ability to run multiple config files in one go, producing an output that looks like the following (**numbers are for illustration purposes only**):
 
 ```
 Filename                                                     |      Mean|       Min|       Max|   Std Dev|   HP Mode|     Iters|
