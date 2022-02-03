@@ -152,4 +152,4 @@ Params are additional info that can be passed to individual attack/skill/burst e
 | yunjin | `skill` | `hold` | default 0 for skill press, 1 for first charge level, and 2 for second charge level, using the appropriate frame counts. |
 | zhongli | `skill` | `max` | max number times resonance can hit (simulate maybe out of range of a construct) |
 | zhongli | `skill` | `hold` | default 0 for skill tap. 1 for hold |
-| zhongli | `skill` | `hold_nosteele` | default 0. if 1 no stele will be created (i.e. shield only). `hold` will take precedence over this |
+| zhongli | `skill` | `hold_nostele` | default 0. if 1 no stele will be created (i.e. shield only). `hold` will take precedence over this |
