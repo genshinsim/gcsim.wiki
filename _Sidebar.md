@@ -1,8 +1,1 @@
-- [Starter guide](https://github.com/genshinsim/gsim/wiki/Starter)
-- [Known issues](https://github.com/genshinsim/gsim/wiki/Issues)
-- [Configuration](https://github.com/genshinsim/gsim/wiki/Configuration)
-  - [Action List](https://github.com/genshinsim/gsim/wiki/Action-List)
-- [Characters](https://github.com/genshinsim/gsim/wiki/Characters)
-- [Weapons](https://github.com/genshinsim/gsim/wiki/Weapons)
-- [Artifacts](https://github.com/genshinsim/gsim/wiki/Artifacts)
-- [Developers](https://github.com/genshinsim/gsim/wiki/Developers)
+- Docs have moved![https://docs.gcsim.app/]
