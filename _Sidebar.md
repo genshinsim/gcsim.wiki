@@ -1,1 +1,1 @@
-- Docs have moved![https://docs.gcsim.app/]
+- [Docs have moved to a new site!](https://docs.gcsim.app/)
